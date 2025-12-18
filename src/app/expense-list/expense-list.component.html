@@ -1,0 +1,46 @@
+<div class="expense-list-container">
+    <div class="list-header">
+        <h2>Recent Expenses</h2>
+        <div class="expense-count">
+            <span class="count-badge">{{ expenses.length }}</span>
+            <span class="count-label">Total Items</span>
+        </div>
+    </div>
+
+    <div class="expense-list" *ngIf="expenses.length > 0; else noExpenses">
+        <div class="expense-item" *ngFor="let expense of expenses; let i = index"
+            [style.animation-delay]="i * 50 + 'ms'">
+            <div class="expense-icon" [attr.data-category]="expense.category">
+                {{ getCategoryIcon(expense.category) }}
+            </div>
+
+            <div class="expense-info">
+                <div class="expense-title">{{ expense.title }}</div>
+                <div class="expense-meta">
+                    <span class="expense-category">{{ expense.category }}</span>
+                    <span class="expense-date">{{ formatDate(expense.date) }}</span>
+                </div>
+                <div class="expense-description" *ngIf="expense.description">
+                    {{ expense.description }}
+                </div>
+            </div>
+
+            <div class="expense-amount-section">
+                <div class="expense-amount">
+                    ${{ expense.amount.toFixed(2) }}
+                </div>
+                <button class="btn-delete" (click)="onDelete(expense.id)" title="Delete expense">
+                    🗑️
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <ng-template #noExpenses>
+        <div class="no-expenses">
+            <div class="no-expenses-icon">📊</div>
+            <h3>No Expenses Yet</h3>
+            <p>Start tracking your expenses by adding your first entry above</p>
+        </div>
+    </ng-template>
+</div>

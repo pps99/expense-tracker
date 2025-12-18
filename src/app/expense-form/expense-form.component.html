@@ -1,0 +1,79 @@
+<div class="expense-form-container">
+    <div class="form-header">
+        <h2>Add New Expense</h2>
+        <p class="form-subtitle">Track your spending and manage your budget</p>
+    </div>
+
+    <form (ngSubmit)="onSubmit()" #expenseForm="ngForm" class="expense-form">
+        <div class="form-row">
+            <div class="form-group">
+                <label for="title">
+                    <span class="label-icon">📝</span>
+                    Expense Title
+                </label>
+                <input type="text" id="title" name="title" [(ngModel)]="formData.title"
+                    placeholder="e.g., Coffee at Starbucks" required #title="ngModel" />
+                <div class="error-message" *ngIf="title.invalid && title.touched">
+                    Title is required
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="amount">
+                    <span class="label-icon">💰</span>
+                    Amount
+                </label>
+                <input type="number" id="amount" name="amount" [(ngModel)]="formData.amount" placeholder="0.00"
+                    step="0.01" min="0" required #amount="ngModel" />
+                <div class="error-message" *ngIf="amount.invalid && amount.touched">
+                    Amount must be greater than 0
+                </div>
+            </div>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group">
+                <label for="category">
+                    <span class="label-icon">🏷️</span>
+                    Category
+                </label>
+                <select id="category" name="category" [(ngModel)]="formData.category" required>
+                    <option value="" disabled>Select a category</option>
+                    <option *ngFor="let category of categories" [value]="category">
+                        {{ category }}
+                    </option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="date">
+                    <span class="label-icon">📅</span>
+                    Date
+                </label>
+                <input type="date" id="date" name="date" [(ngModel)]="formData.dateString" required #date="ngModel" />
+                <div class="error-message" *ngIf="date.invalid && date.touched">
+                    Date is required
+                </div>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="description">
+                <span class="label-icon">📄</span>
+                Description (Optional)
+            </label>
+            <textarea id="description" name="description" [(ngModel)]="formData.description"
+                placeholder="Add any additional details..." rows="3"></textarea>
+        </div>
+
+        <div class="form-actions">
+            <button type="button" class="btn btn-secondary" (click)="onReset()">
+                Clear Form
+            </button>
+            <button type="submit" class="btn btn-primary" [disabled]="!expenseForm.valid">
+                <span class="btn-icon">✨</span>
+                Add Expense
+            </button>
+        </div>
+    </form>
+</div>

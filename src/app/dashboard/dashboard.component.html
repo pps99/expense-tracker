@@ -1,0 +1,91 @@
+<div class="dashboard-container">
+    <div class="stats-grid">
+        <div class="stat-card total-card">
+            <div class="stat-icon">💰</div>
+            <div class="stat-content">
+                <div class="stat-label">Total Expenses</div>
+                <div class="stat-value">\${{ totalExpenses | number:'1.2-2' }}</div>
+                <div class="stat-trend positive">This Month</div>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon">📊</div>
+            <div class="stat-content">
+                <div class="stat-label">Categories</div>
+                <div class="stat-value">{{ categoriesCount }}</div>
+                <div class="stat-trend">Active</div>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon">📝</div>
+            <div class="stat-content">
+                <div class="stat-label">Transactions</div>
+                <div class="stat-value">{{ transactionsCount }}</div>
+                <div class="stat-trend">Total</div>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon">📈</div>
+            <div class="stat-content">
+                <div class="stat-label">Avg. Per Day</div>
+                <div class="stat-value">\${{ avgPerDay | number:'1.2-2' }}</div>
+                <div class="stat-trend">Last 30 Days</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="charts-grid">
+        <div class="chart-card">
+            <div class="chart-header">
+                <h3>Spending by Category</h3>
+                <p class="chart-subtitle">Distribution of your expenses</p>
+            </div>
+            <div class="chart-wrapper">
+                <canvas #categoryChart></canvas>
+            </div>
+        </div>
+
+        <div class="chart-card">
+            <div class="chart-header">
+                <h3>Monthly Overview</h3>
+                <p class="chart-subtitle">Expenses over time</p>
+            </div>
+            <div class="chart-wrapper">
+                <canvas #monthlyChart></canvas>
+            </div>
+        </div>
+    </div>
+
+    <div class="category-breakdown">
+        <h3>Category Breakdown</h3>
+        <div class="breakdown-list" *ngIf="categoryData.length > 0; else noData">
+            <div class="breakdown-item" *ngFor="let cat of categoryData; let i = index"
+                [style.animation-delay]="i * 50 + 'ms'">
+                <div class="breakdown-info">
+                    <div class="breakdown-name">
+                        <span class="breakdown-icon" [style.color]="categoryColors[i]">●</span>
+                        {{ cat.category }}
+                    </div>
+                    <div class="breakdown-count">{{ cat.count }} transaction{{ cat.count !== 1 ? 's' : '' }}</div>
+                </div>
+                <div class="breakdown-amount-section">
+                    <div class="breakdown-amount">\${{ cat.total | number:'1.2-2' }}</div>
+                    <div class="breakdown-percentage">{{ cat.percentage | number:'1.1-1' }}%</div>
+                </div>
+                <div class="breakdown-bar">
+                    <div class="breakdown-bar-fill" [style.width.%]="cat.percentage"
+                        [style.background]="categoryColors[i]"></div>
+                </div>
+            </div>
+        </div>
+
+        <ng-template #noData>
+            <div class="no-data">
+                <p>No expense data available</p>
+            </div>
+        </ng-template>
+    </div>
+</div>
