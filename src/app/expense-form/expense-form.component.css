@@ -32,13 +32,12 @@
 .form-row {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: var(--spacing-md);
+    gap: 1%;
 }
 
 .form-group {
     display: flex;
     flex-direction: column;
-    gap: var(--spacing-xs);
 }
 
 label {
@@ -52,6 +51,7 @@ label {
 
 .label-icon {
     font-size: 1.1rem;
+    margin-right: 5px;
 }
 
 input[type="date"] {
@@ -75,15 +75,15 @@ textarea {
 }
 
 .error-message {
-    color: var(--color-accent-danger);
+    color: red;
     font-size: 0.85rem;
-    margin-top: -0.25rem;
+    margin-top: 0.2rem;
 }
 
 .form-actions {
     display: flex;
-    gap: var(--spacing-sm);
-    margin-top: var(--spacing-sm);
+    gap: 1%;
+    margin-top: 10px;
 }
 
 .form-actions .btn {

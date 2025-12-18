@@ -7,12 +7,13 @@
 .app-header {
     background: var(--color-bg-secondary);
     border-bottom: 1px solid var(--color-border);
+    border-radius: 20px;
     padding: var(--spacing-md) 0;
     position: sticky;
     top: 0;
     z-index: 100;
     backdrop-filter: blur(10px);
-    background: rgba(20, 24, 36, 0.95);
+    background: rgba(82, 118, 229, 0.95);
 }
 
 .header-content {
@@ -56,9 +57,18 @@
     gap: var(--spacing-sm);
 }
 
+.header-actions button {
+    padding: 15px;
+    border-radius: 20px;
+    margin-left: 10px;
+    background-color: rgba(123, 153, 242, 0.95);
+
+}
+
 .app-main {
     flex: 1;
     padding: var(--spacing-xl) 0;
+    margin-top: 10px;
 }
 
 .view-container {

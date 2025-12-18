@@ -29,7 +29,7 @@ export class ChartService {
                     legend: {
                         position: 'bottom',
                         labels: {
-                            color: '#f0f4f8',
+                            color: '#0766c4ff',
                             font: {
                                 family: 'Outfit',
                                 size: 12

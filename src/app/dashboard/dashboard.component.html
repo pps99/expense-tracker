@@ -4,7 +4,7 @@
             <div class="stat-icon">💰</div>
             <div class="stat-content">
                 <div class="stat-label">Total Expenses</div>
-                <div class="stat-value">\${{ totalExpenses | number:'1.2-2' }}</div>
+                <div class="stat-value">$ {{ totalExpenses | number:'1.2-2' }}</div>
                 <div class="stat-trend positive">This Month</div>
             </div>
         </div>
@@ -31,7 +31,7 @@
             <div class="stat-icon">📈</div>
             <div class="stat-content">
                 <div class="stat-label">Avg. Per Day</div>
-                <div class="stat-value">\${{ avgPerDay | number:'1.2-2' }}</div>
+                <div class="stat-value">$ {{ avgPerDay | number:'1.2-2' }}</div>
                 <div class="stat-trend">Last 30 Days</div>
             </div>
         </div>
@@ -72,7 +72,7 @@
                     <div class="breakdown-count">{{ cat.count }} transaction{{ cat.count !== 1 ? 's' : '' }}</div>
                 </div>
                 <div class="breakdown-amount-section">
-                    <div class="breakdown-amount">\${{ cat.total | number:'1.2-2' }}</div>
+                    <div class="breakdown-amount">$ {{ cat.total | number:'1.2-2' }}</div>
                     <div class="breakdown-percentage">{{ cat.percentage | number:'1.1-1' }}%</div>
                 </div>
                 <div class="breakdown-bar">
